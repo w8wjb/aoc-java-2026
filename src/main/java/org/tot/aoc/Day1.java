@@ -7,46 +7,34 @@ public class Day1 {
 
     public long solvePuzzle1(List<String> input) {
 
-        Map<Long, Integer> containerCounts = new HashMap<>();
-
-        for (String line : input) {
-            long id = Long.parseLong(line);
-            int count = containerCounts.computeIfAbsent(id, key -> 0);
-            containerCounts.put(id, count + 1);
-        }
-
-        List<Map.Entry<Long, Integer>> entries = new ArrayList<>(containerCounts.entrySet());
-
-        entries.sort(Comparator.comparingInt(Map.Entry::getValue));
-
-        return entries
-                .reversed()
-                .subList(0, 3)
-                .stream()
-                .map(Map.Entry::getKey)
-                .reduce(1L, (a, b) -> a * b);
+        Comparator<Map.Entry<Long, Integer>> descending = Comparator.comparingInt(Map.Entry::getValue);
+        return solvePuzzle(input, descending.reversed());
     }
 
     public long solvePuzzle2(List<String> input) {
 
+        Comparator<Map.Entry<Long, Integer>> ascending = Comparator.comparingInt(Map.Entry::getValue);
+        return solvePuzzle(input, ascending);
+
+    }
+
+    private long solvePuzzle(List<String> input, Comparator<Map.Entry<Long, Integer>> order) {
+
         Map<Long, Integer> containerCounts = new HashMap<>();
 
         for (String line : input) {
             long id = Long.parseLong(line);
-            int count = containerCounts.computeIfAbsent(id, key -> 0);
-            containerCounts.put(id, count + 1);
+            containerCounts.merge(id, 1, Integer::sum);
         }
 
         List<Map.Entry<Long, Integer>> entries = new ArrayList<>(containerCounts.entrySet());
+        entries.sort(order);
 
-        entries.sort(Comparator.comparingInt(Map.Entry::getValue));
-
-        return entries
-                .subList(0, 3)
-                .stream()
-                .map(Map.Entry::getKey)
-                .reduce(1L, (a, b) -> a * b);
-
+        long result = 1;
+        for (int i = 0; i < 3; i++) {
+            result = result * entries.get(i).getKey();
+        }
+        return result;
     }
 
 }
