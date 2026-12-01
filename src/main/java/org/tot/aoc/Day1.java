@@ -1,22 +1,52 @@
 package org.tot.aoc;
 
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class Day1 {
 
-    public int solvePuzzle1(List<String> input) {
+    public long solvePuzzle1(List<String> input) {
 
-        // Put code for Day 1 puzzle 1 here and return the correct number
+        Map<Long, Integer> containerCounts = new HashMap<>();
 
-        return 0;
+        for (String line : input) {
+            long id = Long.parseLong(line);
+            int count = containerCounts.computeIfAbsent(id, key -> 0);
+            containerCounts.put(id, count + 1);
+        }
+
+        List<Map.Entry<Long, Integer>> entries = new ArrayList<>(containerCounts.entrySet());
+
+        entries.sort(Comparator.comparingInt(Map.Entry::getValue));
+
+        return entries
+                .reversed()
+                .subList(0, 3)
+                .stream()
+                .map(Map.Entry::getKey)
+                .reduce(1L, (a, b) -> a * b);
     }
 
-    public int solvePuzzle2(List<String> input) {
+    public long solvePuzzle2(List<String> input) {
 
-        // Put code for Day 1 puzzle 2 here and return the correct number
+        Map<Long, Integer> containerCounts = new HashMap<>();
 
+        for (String line : input) {
+            long id = Long.parseLong(line);
+            int count = containerCounts.computeIfAbsent(id, key -> 0);
+            containerCounts.put(id, count + 1);
+        }
 
-        return 0;
+        List<Map.Entry<Long, Integer>> entries = new ArrayList<>(containerCounts.entrySet());
+
+        entries.sort(Comparator.comparingInt(Map.Entry::getValue));
+
+        return entries
+                .subList(0, 3)
+                .stream()
+                .map(Map.Entry::getKey)
+                .reduce(1L, (a, b) -> a * b);
+
     }
 
 }

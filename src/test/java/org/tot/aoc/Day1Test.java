@@ -15,14 +15,21 @@ public class Day1Test {
 
         Day1 day = new Day1();
 
-        int result = day.solvePuzzle1(lines);
+        long result = day.solvePuzzle1(lines);
 
-        Assert.assertEquals(24000, result);
+        Assert.assertEquals(186276L, result);
     }
 
     @Test
     public void testSolution1() {
 
+        List<String> lines = ResourceHelper.loadLinesFromFile("Day1/input1.txt");
+
+        Day1 day = new Day1();
+
+        long result = day.solvePuzzle1(lines);
+
+        Assert.assertEquals(65837772L, result);
     }
 
     @Test
@@ -32,14 +39,21 @@ public class Day1Test {
 
         Day1 day = new Day1();
 
-        int result = day.solvePuzzle2(lines);
+        long result = day.solvePuzzle2(lines);
 
-        Assert.assertEquals(45000, result);
+        Assert.assertEquals(193050L, result);
     }
 
     @Test
     public void testSolution2() {
 
+        List<String> lines = ResourceHelper.loadLinesFromFile("Day1/input1.txt");
+
+        Day1 day = new Day1();
+
+        long result = day.solvePuzzle2(lines);
+
+        Assert.assertEquals(49776384L, result);
     }
 
 }
