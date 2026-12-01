@@ -5,17 +5,14 @@ import java.util.stream.Collectors;
 
 public class Day1 {
 
-    public long solvePuzzle1(List<String> input) {
+    private final Comparator<Map.Entry<Long, Integer>> ascending = Comparator.comparingInt(Map.Entry::getValue);
 
-        Comparator<Map.Entry<Long, Integer>> descending = Comparator.comparingInt(Map.Entry::getValue);
-        return solvePuzzle(input, descending.reversed());
+    public long solvePuzzle1(List<String> input) {
+        return solvePuzzle(input, ascending.reversed());
     }
 
     public long solvePuzzle2(List<String> input) {
-
-        Comparator<Map.Entry<Long, Integer>> ascending = Comparator.comparingInt(Map.Entry::getValue);
         return solvePuzzle(input, ascending);
-
     }
 
     private long solvePuzzle(List<String> input, Comparator<Map.Entry<Long, Integer>> order) {
