@@ -72,9 +72,14 @@ public class Day3 {
                 continue;
             }
 
-            long yBound = nw.y + nw.x;
+            long rowsBelow = map.maxY - nw.y;
+            long xBound = Math.min(map.maxX, nw.x + rowsBelow);
 
-            for (long x = nw.x + 1; x <= map.maxX; x++) {
+            for (long x = nw.x + 1; x <= xBound; x++) {
+
+                long dx = x - nw.x;
+                long yBound = nw.y + Math.min(nw.x, rowsBelow - dx);
+
                 for (long y = nw.y; y <= yBound; y++) {
                     Point ne = new Point(x, y);
 
