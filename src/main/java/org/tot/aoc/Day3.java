@@ -42,7 +42,10 @@ public class Day3 {
                 continue;
             }
 
-            for (long x = nw.x + 1; x <= map.maxX; x++) {
+            long rowsBelow = map.maxY - nw.y;
+            long xBound = Math.min(map.maxX, nw.x + rowsBelow);
+
+            for (long x = nw.x + 1; x <= xBound; x++) {
                 long dist = x - nw.x;
                 Point ne = nw.add(dist, 0);
 
