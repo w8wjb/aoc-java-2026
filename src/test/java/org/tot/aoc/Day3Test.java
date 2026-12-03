@@ -101,15 +101,67 @@ public class Day3Test {
     }
 
     @Test
-    public void testSample2() {
-
-        List<String> lines = ResourceHelper.loadLinesFromFile("Day3/sample1a.txt");
-
+    public void testSample2a() {
+        List<String> lines = ResourceHelper.loadLinesFromFile("Day3/sample2a.txt");
         Day3 day = new Day3();
-
         long result = day.solvePuzzle2(lines);
+        Assert.assertEquals(1L, result);
+    }
 
-        Assert.assertEquals(12345L, result);
+    @Test
+    public void testSample2b() {
+        List<String> lines = ResourceHelper.loadLinesFromFile("Day3/sample2b.txt");
+        Day3 day = new Day3();
+        long result = day.solvePuzzle2(lines);
+        Assert.assertEquals(1L, result);
+    }
+
+    @Test
+    public void testSample2c() {
+        List<String> lines = ResourceHelper.loadLinesFromFile("Day3/sample2c.txt");
+        Day3 day = new Day3();
+        long result = day.solvePuzzle2(lines);
+        Assert.assertEquals(1L, result);
+    }
+
+    @Test
+    public void testSample2d() {
+        List<String> lines = ResourceHelper.loadLinesFromFile("Day3/sample2d.txt");
+        Day3 day = new Day3();
+        long result = day.solvePuzzle2(lines);
+        Assert.assertEquals(1L, result);
+    }
+
+    @Test
+    public void testSample2e() {
+        List<String> lines = ResourceHelper.loadLinesFromFile("Day3/sample2e.txt");
+        Day3 day = new Day3();
+        long result = day.solvePuzzle2(lines);
+        Assert.assertEquals(6L, result);
+    }
+
+    @Test
+    public void testSample2f() {
+        List<String> lines = ResourceHelper.loadLinesFromFile("Day3/sample2f.txt");
+        Day3 day = new Day3();
+        long result = day.solvePuzzle2(lines);
+        Assert.assertEquals(6L, result);
+    }
+
+    @Test
+    public void testSample2g() {
+        List<String> lines = ResourceHelper.loadLinesFromFile("Day3/sample2g.txt");
+        Day3 day = new Day3();
+        long result = day.solvePuzzle2(lines);
+        Assert.assertEquals(5L, result);
+    }
+
+    @Test
+    public void testSample2h() {
+        List<String> lines = ResourceHelper.loadLinesFromFile("Day3/sample2h.txt");
+        Day3 day = new Day3();
+        long result = day.solvePuzzle2(lines);
+        Assert.assertEquals(196L, result);
     }
 
     @Test

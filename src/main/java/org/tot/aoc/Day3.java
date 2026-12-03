@@ -8,6 +8,28 @@ import java.util.List;
 public class Day3 {
 
 
+    private boolean isSquarePresent(StringGrid map, Point nw, Point ne) {
+
+        long dx = ne.x - nw.x;
+        long dy = ne.y - nw.y;
+
+        if (map.get(nw) != '#') {
+            return false;
+        }
+
+        if (map.get(ne) != '#') {
+            return false;
+        }
+
+        Point sw = nw.add(-dy, dx);
+        if (map.get(sw) != '#') {
+            return false;
+        }
+
+        Point se = ne.add(-dy, dx);
+        return map.get(se) == '#';
+    }
+
     public long solvePuzzle1(List<String> input) {
 
 
@@ -23,14 +45,8 @@ public class Day3 {
             for (long x = nw.x + 1; x <= map.maxX; x++) {
                 long dist = x - nw.x;
                 Point ne = nw.add(dist, 0);
-                Point sw = nw.add(0, dist);
-                Point se = nw.add(dist, dist);
 
-                if (
-                        map.get(ne) == '#'
-                        && map.get(sw) == '#'
-                        && map.get(se) == '#'
-                ) {
+                if (isSquarePresent(map, nw, ne)) {
                     squareCount++;
                 }
 
@@ -41,9 +57,36 @@ public class Day3 {
         return squareCount;
     }
 
+
+
+
     public long solvePuzzle2(List<String> input) {
 
-        return 0;
+
+        var map = new StringGrid(input);
+
+        long squareCount = 0;
+        for (Point nw : map) {
+
+            if (map.get(nw) != '#') {
+                continue;
+            }
+
+            long yBound = nw.y + nw.x;
+
+            for (long x = nw.x + 1; x <= map.maxX; x++) {
+                for (long y = nw.y; y <= yBound; y++) {
+                    Point ne = new Point(x, y);
+
+                    if (isSquarePresent(map, nw, ne)) {
+                        squareCount++;
+                    }
+                }
+            }
+
+        }
+
+        return squareCount;
 
     }
 
