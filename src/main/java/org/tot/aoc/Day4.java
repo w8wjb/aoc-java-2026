@@ -1,13 +1,9 @@
 package org.tot.aoc;
 
-import org.apache.commons.lang3.StringUtils;
-
 import java.util.*;
 
 public class Day4 {
 
-
-    private static final char[] colorOptions = "roygbv".toCharArray();
 
     private boolean matchesBarcode(String barcode, String instructions) {
 
@@ -19,7 +15,29 @@ public class Day4 {
             int j = (i % instructions.length());
 
             char b = instructions.charAt(j);
-            if (b == '?') continue;;
+            if (b == '?') continue;
+
+            if (b != a) {
+                return false;
+            }
+
+        }
+
+        return true;
+    }
+
+    private boolean matchesBarcode(String barcode, int patternLength) {
+
+
+        for (int i = patternLength; i < barcode.length(); i++) {
+            char a = barcode.charAt(i);
+            if (a == '?') continue;
+
+            int j = (i % patternLength);
+
+            char b = barcode.charAt(j);
+            if (b == '?') continue;
+            ;
 
             if (b != a) {
                 return false;
@@ -31,8 +49,6 @@ public class Day4 {
     }
 
     private String findInstructions(String barcode) {
-
-
 
 
         Set<String> utilizedColors = new HashSet<>();
@@ -75,14 +91,56 @@ public class Day4 {
 
         for (String barcode : input) {
             String instructions = findInstructions(barcode);
-            System.out.println(instructions);
             result += instructions.length();
         }
 
         return result;
     }
 
+
+    private boolean checkSequence(String barcode, int instructionCount) {
+
+
+        char[] pattern = barcode.substring(0, instructionCount).toCharArray();
+
+        for (int i = instructionCount; i < barcode.length(); i += instructionCount) {
+
+            int seqEnd = Math.min(barcode.length(), i + instructionCount);
+
+            for (int j = i; j < seqEnd; j++) {
+
+                int instrIndex = j % instructionCount;
+                char instr = pattern[instrIndex];
+
+                char check = barcode.charAt(j);
+
+                if (instr == '?') {
+                    pattern[instrIndex] = check;
+                    continue;
+                }
+
+                if (check == '?') {
+                    continue;
+                }
+
+                if (instr != check) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
     public long solvePuzzle2(List<String> input) {
+
+        String barcode = String.join("", input);
+
+        for (int count = 1; count < barcode.length(); count++) {
+            if (checkSequence(barcode, count)) {
+                return count;
+            }
+        }
 
         return 0;
 

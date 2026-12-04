@@ -35,13 +35,13 @@ public class Day4Test {
     @Test
     public void testSample2() {
 
-        List<String> lines = ResourceHelper.loadLinesFromFile("Day4/sample1.txt");
+        List<String> lines = ResourceHelper.loadLinesFromFile("Day4/sample2.txt");
 
         Day4 day = new Day4();
 
         long result = day.solvePuzzle2(lines);
 
-        Assert.assertEquals(12345L, result);
+        Assert.assertEquals(16L, result);
     }
 
     @Test
@@ -53,7 +53,7 @@ public class Day4Test {
 
         long result = day.solvePuzzle2(lines);
 
-        Assert.assertEquals(12345L, result);
+        Assert.assertEquals(1782L, result);
     }
 
 }
