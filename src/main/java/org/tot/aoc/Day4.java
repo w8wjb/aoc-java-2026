@@ -2,9 +2,7 @@ package org.tot.aoc;
 
 import org.apache.commons.lang3.StringUtils;
 
-import java.util.Deque;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 
 public class Day4 {
 
@@ -35,12 +33,19 @@ public class Day4 {
     private String findInstructions(String barcode) {
 
 
-        Deque<String> queue = new LinkedList<>();
+
+
+        Set<String> utilizedColors = new HashSet<>();
+        for (char c : barcode.toCharArray()) {
+            utilizedColors.add(String.valueOf(c));
+        }
+        utilizedColors.remove("?");
+        if (utilizedColors.isEmpty()) {
+            utilizedColors.add("r");
+        }
 
         // Prime the queue
-        for (char c : colorOptions) {
-            queue.add(String.valueOf(c));
-        }
+        Deque<String> queue = new LinkedList<>(utilizedColors);
 
         while (!queue.isEmpty()) {
             String maybeInstructions = queue.poll();
@@ -53,7 +58,7 @@ public class Day4 {
                 return maybeInstructions;
             }
 
-            for (char c : colorOptions) {
+            for (String c : utilizedColors) {
                 queue.add(maybeInstructions + c);
             }
 
