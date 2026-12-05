@@ -15,24 +15,24 @@ public class Day5 {
         BKSP
     }
 
-    private record Button(Op op, int a, int b) {
+    private record Button(Op op, int a, int b, String def) {
 
         static Button parse(String def) {
 
 
             if ("oct".equals(def)) {
-                return new Button(Op.OCTAL, 0, 0);
+                return new Button(Op.OCTAL, 0, 0, def);
             } else if ("bksp".equals(def)) {
-                return new Button(Op.BKSP, 0, 0);
+                return new Button(Op.BKSP, 0, 0, def);
             } else if (def.startsWith("*")) {
-                return new Button(Op.MULTIPLY, Integer.parseInt(def.substring(1)), 0);
+                return new Button(Op.MULTIPLY, Integer.parseInt(def.substring(1)), 0, def);
             } else if (def.startsWith("/")) {
-                return new Button(Op.DIVIDE, Integer.parseInt(def.substring(1)), 0);
+                return new Button(Op.DIVIDE, Integer.parseInt(def.substring(1)), 0, def);
             } else if (def.contains("->")) {
                 String[] params = def.split("->");
-                return new Button(Op.REPLACE, Integer.parseInt(params[0]), Integer.parseInt(params[1]));
+                return new Button(Op.REPLACE, Integer.parseInt(params[0]), Integer.parseInt(params[1]), def);
             } else {
-                return new Button(Op.APPEND, Integer.parseInt(def), 0);
+                return new Button(Op.APPEND, Integer.parseInt(def), 0, def);
             }
 
         }
@@ -64,6 +64,11 @@ public class Day5 {
                     throw new IllegalStateException("Unhandled operation");
                 }
             }
+        }
+
+        @Override
+        public String toString() {
+            return def;
         }
     }
 
@@ -121,9 +126,37 @@ public class Day5 {
         return cookTimes.stream().reduce(0L, Long::sum);
     }
 
-    public long solvePuzzle2(List<String> input) {
+    public long solvePuzzle2(String input) {
 
-        return 0;
+        List<Button> buttons = parseInput(input);
+
+        Set<Long> cookTimes = new HashSet<>();
+        cookTimes.add(0L);
+
+
+        Deque<Long> queue = new LinkedList<>();
+
+        // prime the queue
+        queue.add(0L);
+
+        while (!queue.isEmpty()) {
+            long display = queue.poll();
+
+            for (var button : buttons) {
+                long newDisplay = button.apply(display);
+
+                if (newDisplay > 9999) {
+                    continue;
+                }
+                if (cookTimes.add(newDisplay)) {
+                    queue.add(newDisplay);
+                }
+            }
+
+
+        }
+
+        return cookTimes.stream().reduce(0L, Long::sum);
 
     }
 
