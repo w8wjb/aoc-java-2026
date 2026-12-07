@@ -15,9 +15,9 @@ public class Day7Test {
 
         Day7 day = new Day7();
 
-        long result = day.solvePuzzle1(lines);
+        String result = day.solvePuzzle1(lines);
 
-        Assert.assertEquals(12345L, result);
+        Assert.assertEquals("10185,13797", result);
     }
 
     @Test
@@ -27,9 +27,9 @@ public class Day7Test {
 
         Day7 day = new Day7();
 
-        long result = day.solvePuzzle1(lines);
+        String result = day.solvePuzzle1(lines);
 
-        Assert.assertEquals(12345L, result);
+        Assert.assertEquals("10599,11485", result);
     }
 
     @Test
