@@ -2,6 +2,7 @@ package org.tot.aoc;
 
 import org.junit.Assert;
 import org.junit.Test;
+import org.tot.aoc.grid.Point;
 import org.tot.helper.ResourceHelper;
 
 import java.util.List;
@@ -39,7 +40,12 @@ public class Day6Test {
 
         Day6 day = new Day6();
 
-        String result = day.solvePuzzle2(lines);
+        Point l1target = Point.at(11,20);
+        Point l2target = Point.at(10,22);
+        Point l3target = Point.at(12,20);
+        List<Point> anchorPoints = List.of(l1target, l2target, l3target);
+
+        String result = day.solvePuzzle2(lines, anchorPoints, 7);
 
         Assert.assertEquals("12,22", result);
     }
@@ -51,9 +57,15 @@ public class Day6Test {
 
         Day6 day = new Day6();
 
-        String result = day.solvePuzzle2(lines);
+        Point l1target = Point.at(47,30);
+        Point l2target = Point.at(29,59);
+        Point l3target = Point.at(56,35);
+        List<Point> anchorPoints = List.of(l1target, l2target, l3target);
 
-        Assert.assertEquals("", result);
+
+        String result = day.solvePuzzle2(lines, anchorPoints, 2026);
+
+        Assert.assertEquals("35,54", result);
     }
 
 }

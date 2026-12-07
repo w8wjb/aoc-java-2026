@@ -2,36 +2,56 @@ package org.tot.aoc;
 
 import org.tot.aoc.grid.HashGrid;
 import org.tot.aoc.grid.Point;
+import org.tot.aoc.grid.Vector;
 
 import java.util.*;
 
 public class Day6 {
 
 
-    class Light {
+    static class Light {
+
+        static Comparator<Light> adjacentEdgesComparator = Comparator
+                .comparingInt(Light::getAdjacentCount);
+
 
         Integer id;
         List<Light> connections = new ArrayList<>();
         Point coord;
-        Light n;
-        Light e;
-        Light w;
-        Light s;
+        boolean isCorner = false;
+        boolean isEdge = false;
 
         Light(Integer id) {
             this.id = id;
         }
 
-        boolean isCorner() {
-            return (connections.size() == 2);
-        }
-
-        boolean isEdge() {
-            return (connections.size() == 3);
-        }
-
         void addConnection(Light light) {
             connections.add(light);
+            isCorner = (connections.size() == 2);
+            isEdge = (connections.size() < 4);
+        }
+
+        @Override
+        public String toString() {
+            return id.toString();
+        }
+
+        public List<Light> getDanglingConnections() {
+            return connections.stream().filter(l -> l.coord == null).toList();
+        }
+
+        public int getAdjacentCount() {
+            return connections.size();
+        }
+
+        Light getAdjacent() {
+            var dangling = getDanglingConnections();
+
+            if (dangling.isEmpty()) {
+                return null;
+            }
+
+            return  dangling.stream().min(adjacentEdgesComparator).orElseThrow();
         }
 
     }
@@ -87,7 +107,49 @@ public class Day6 {
     }
 
 
-    public String solvePuzzle2(List<String> input) {
+    private enum Tranform {
+        IDENTITY,
+        ROT90,
+        ROT180,
+        ROT270,
+        REFLECTX,
+        REFLECTY,
+        REFLECTYX,
+        REFELECTXY;
+
+        Point apply(Point source) {
+            switch (this) {
+                case IDENTITY -> {
+                    return source;
+                }
+                case ROT90 -> {
+                    return Point.at(-source.y, source.x);
+                }
+                case ROT180 -> {
+                    return Point.at(-source.x, -source.y);
+                }
+                case ROT270 -> {
+                    return Point.at(source.y, -source.x);
+                }
+                case REFLECTX -> {
+                    return Point.at(source.x, -source.y);
+                }
+                case REFLECTY -> {
+                    return Point.at(-source.x, source.y);
+                }
+                case REFLECTYX -> {
+                    return Point.at(source.y, source.x);
+                }
+                case REFELECTXY -> {
+                    return Point.at(-source.y, -source.x);
+                }
+                default -> throw new IllegalStateException();
+            }
+        }
+
+    }
+
+    public String solvePuzzle2(List<String> input, List<Point> anchorPoints, Integer targetId) {
 
         Map<Integer, Set<Integer>> lightIDMap = parseInput(input);
 
@@ -103,46 +165,67 @@ public class Day6 {
 
 
         var corner = lights.values().stream()
-                .filter(Light::isCorner)
+                .filter(l -> l.isCorner)
                 .findFirst()
                 .orElseThrow();
 
-
         corner.coord = Point.at(0, 0);
 
-        Deque<Light> queue = new LinkedList<>();
+        List<Light> currentRow = new ArrayList<>();
+        currentRow.add(corner);
 
-        Light[] adjacent = corner.connections.toArray(new Light[2]);
-        Light right = adjacent[0];
-        right.coord = Point.at(1, 0);
-        queue.push(right);
+        Light current = corner;
+        while (true) {
 
-        Light down = adjacent[1];
-        down.coord = Point.at(1, 0);
+            Light right = current.getAdjacent();
+            right.coord = current.coord.add(1, 0);
+            currentRow.add(right);
 
-        Light rowStart = corner;
+            if (right.isCorner) {
+                break;
+            }
+            current = right;
+        }
 
-        while (!queue.isEmpty()) {
 
-            Light currLight = queue.poll();
-
-            if (currLight.coord.x == 0) {
-
-                currLight.connections.sort();
-
-                rowStart = currLight;
-
-            } else if (currLight.coord.y == 0) {
-                for (Light adjacent : currLight.connections) {
-                    if (adjacent.isEdge() || adjacent.isCorner()) {
-                        adjacent.coord = currLight.coord.add(1, 0);
-                        queue.push(adjacent);
-                    }
+        while (!currentRow.isEmpty()) {
+            List<Light> nextRow = new ArrayList<>();
+            for (Light light : currentRow) {
+                Light down = light.getAdjacent();
+                if (down == null) {
+                    break;
                 }
+                down.coord = light.coord.add(0, 1);
+                nextRow.add(down);
+            }
+            currentRow = nextRow;
+        }
+
+
+        Light l1 = lights.get(1);
+        Light l2 = lights.get(2);
+        Light l3 = lights.get(3);
+        List<Light> knownLights = List.of(l1, l2, l3);
+
+        Light lTarget = lights.get(targetId);
+
+        Point l1target = anchorPoints.getFirst();
+
+        for (Tranform tranform : Tranform.values()) {
+
+            Point transformedL1 = tranform.apply(l1.coord);
+            Vector offset = l1target.subtract(transformedL1);
+
+            List<Point> check = new ArrayList<>();
+            for (Light l : knownLights) {
+                check.add(tranform.apply(l.coord).add(offset));
+            }
+
+            if (check.equals(anchorPoints)) {
+                return tranform.apply(lTarget.coord).add(offset).toString();
             }
 
         }
-
 
         return "";
     }
