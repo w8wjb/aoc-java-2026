@@ -39,9 +39,9 @@ public class Day6Test {
 
         Day6 day = new Day6();
 
-        long result = day.solvePuzzle2(lines);
+        String result = day.solvePuzzle2(lines);
 
-        Assert.assertEquals(12345L, result);
+        Assert.assertEquals("12,22", result);
     }
 
     @Test
@@ -51,9 +51,9 @@ public class Day6Test {
 
         Day6 day = new Day6();
 
-        long result = day.solvePuzzle2(lines);
+        String result = day.solvePuzzle2(lines);
 
-        Assert.assertEquals(12345L, result);
+        Assert.assertEquals("", result);
     }
 
 }

@@ -5,6 +5,10 @@ package org.tot.aoc.grid;
  */
 public class Point extends Vector implements Comparable<Point> {
 
+    public static Point at(long x, long y) {
+        return new Point(x, y);
+    }
+
     public Point(long x, long y) {
         super(x, y);
     }
